@@ -11,7 +11,7 @@ este repo consume.
 - **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, pensado para desplegarse en Vercel
   sin configuración adicional (sin servidor custom).
 - **Single-page app** en `/`: todas las secciones del brief (header, hero, skills, prompts,
-  harnesses, launcher —CTA a repo archivado—, footer) viven en una sola ruta. El detalle de un
+  harnesses, footer) viven en una sola ruta. El detalle de un
   item es un panel modal (`ItemModal`), no una ruta aparte.
 - **Server Component + Client Component**: `src/app/page.tsx` es un Server Component que trae el
   listado inicial de skills y prompts en el request (`fetchItems` server-side) y se lo pasa a
@@ -81,19 +81,13 @@ Otros scripts: `npm run build`, `npm start` (sirve el build), `npm run lint`.
   enlaza al repo real (`github.com/Gentleman-Programming/gentle-ai`) con el crédito explícito a
   Gentleman-Programming (no es una creación de OrysLabs); el `ComingSoonBadge` quedó reservado
   para la promesa de "más harnesses propios de OrysLabs", no para gentle-ai.
-- **CTA del launcher apunta a un repo archivado**: `LauncherCta.tsx` enlaza a
-  `github.com/adminoryslabs/armory-launcher-desktop/releases/latest`; `launcher-desktop` quedó
-  archivado el 2026-12-20 y ya no es parte viva del ecosistema. No tocar el componente en esta
-  tarea: queda pendiente de producto retirar o redirigir el CTA.
 - **Radios y sombras**: se usan los tokens del design system (`rounded-orys-*`,
   `shadow-orys-panel`). No se definen radios ni sombras locales.
 
 ## Relación con el ecosistema
 
 `registry-web` es cliente de solo lectura de `registry-api` (nunca toca Postgres ni el repo de
-contenido directamente) y no tiene dependientes propios — es una hoja del grafo. El CTA
-`LauncherCta` todavía enlaza a las releases del repo archivado `armory-launcher-desktop`
-(pendiente de producto); el launcher no es un consumidor vivo de `registry-api`. Detalle completo
+contenido directamente) y no tiene dependientes propios — es una hoja del grafo. Detalle completo
 del ecosistema en `..\AGENTS.md`.
 
 ## Estructura
@@ -116,7 +110,6 @@ registry-web/
 │   │   ├── ItemModal.tsx       # detalle completo de un item
 │   │   ├── CopyButton.tsx      # botón de copiar reusable (texto sync o async)
 │   │   ├── HarnessesSection.tsx  # sección estática, gentle-ai enlaza a su repo real
-│   │   ├── LauncherCta.tsx       # CTA a repo archivado armory-launcher-desktop (pendiente de producto)
 │   │   ├── ComingSoonBadge.tsx
 │   │   └── Footer.tsx
 │   ├── lib/

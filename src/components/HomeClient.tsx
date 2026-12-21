@@ -5,7 +5,6 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { CatalogSection } from "@/components/CatalogSection";
 import { HarnessesSection } from "@/components/HarnessesSection";
-import { LauncherCta } from "@/components/LauncherCta";
 import { Footer } from "@/components/Footer";
 import { ItemModal } from "@/components/ItemModal";
 import { useDebouncedValue } from "@/lib/useDebouncedValue";
@@ -55,7 +54,6 @@ export function HomeClient({ initialSkills, initialPrompts, initialMcps }: HomeC
           onItemOpen={setSelectedItem}
         />
         <HarnessesSection />
-        <LauncherCta />
       </main>
       <Footer />
 
