@@ -1,3 +1,5 @@
+> Generado desde el vault. No editar aquí; para cambiarlo, usa OrysLabsSystem.
+
 # registry-web
 
 Frontend del ecosistema Armory. Sitio público de descubrimiento del catálogo de
