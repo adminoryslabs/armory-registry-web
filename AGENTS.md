@@ -2,7 +2,7 @@
 
 Frontend del ecosistema Armory. Sitio público de descubrimiento del catálogo de
 `adminoryslabs-skills` (nombre público: **Armory**). Ver
-`D:\DMC_Courses\Armory\CLAUDE.md` para el contexto completo del ecosistema (los otros repos, el
+`..\AGENTS.md` para el contexto completo del ecosistema (los otros repos, el
 contrato de contenido, el plan de despliegue) y `../registry-api/CLAUDE.md` para el backend que
 este repo consume.
 
@@ -11,8 +11,8 @@ este repo consume.
 - **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, pensado para desplegarse en Vercel
   sin configuración adicional (sin servidor custom).
 - **Single-page app** en `/`: todas las secciones del brief (header, hero, skills, prompts,
-  harnesses, launcher, footer) viven en una sola ruta. El detalle de un item es un panel modal
-  (`ItemModal`), no una ruta aparte.
+  harnesses, launcher —CTA a repo archivado—, footer) viven en una sola ruta. El detalle de un
+  item es un panel modal (`ItemModal`), no una ruta aparte.
 - **Server Component + Client Component**: `src/app/page.tsx` es un Server Component que trae el
   listado inicial de skills y prompts en el request (`fetchItems` server-side) y se lo pasa a
   `HomeClient`, que maneja la búsqueda en vivo, el estado del modal y todo el fetch posterior
@@ -81,19 +81,20 @@ Otros scripts: `npm run build`, `npm start` (sirve el build), `npm run lint`.
   enlaza al repo real (`github.com/Gentleman-Programming/gentle-ai`) con el crédito explícito a
   Gentleman-Programming (no es una creación de OrysLabs); el `ComingSoonBadge` quedó reservado
   para la promesa de "más harnesses propios de OrysLabs", no para gentle-ai.
-- **CTA del launcher ya no es estático**: `LauncherCta.tsx` enlaza a
-  `github.com/adminoryslabs/armory-launcher-desktop/releases/latest` (commit `1675a6f`). Antes de
-  ese commit era un placeholder "Próximamente" porque el repo del launcher no existía todavía —
-  si se toca este componente, no reintroducir el estado "coming soon".
+- **CTA del launcher apunta a un repo archivado**: `LauncherCta.tsx` enlaza a
+  `github.com/adminoryslabs/armory-launcher-desktop/releases/latest`; `launcher-desktop` quedó
+  archivado el 2026-12-20 y ya no es parte viva del ecosistema. No tocar el componente en esta
+  tarea: queda pendiente de producto retirar o redirigir el CTA.
 - **Radios y sombras**: se usan los tokens del design system (`rounded-orys-*`,
   `shadow-orys-panel`). No se definen radios ni sombras locales.
 
 ## Relación con el ecosistema
 
 `registry-web` es cliente de solo lectura de `registry-api` (nunca toca Postgres ni el repo de
-contenido directamente) y no tiene dependientes propios — es una hoja del grafo. `launcher-desktop`
-no depende de este repo, pero comparte el mismo backend y `registry-web` enlaza a sus releases
-desde `LauncherCta`. Detalle completo del ecosistema en `D:\DMC_Courses\Armory\CLAUDE.md`.
+contenido directamente) y no tiene dependientes propios — es una hoja del grafo. El CTA
+`LauncherCta` todavía enlaza a las releases del repo archivado `armory-launcher-desktop`
+(pendiente de producto); el launcher no es un consumidor vivo de `registry-api`. Detalle completo
+del ecosistema en `..\AGENTS.md`.
 
 ## Estructura
 
@@ -115,7 +116,7 @@ registry-web/
 │   │   ├── ItemModal.tsx       # detalle completo de un item
 │   │   ├── CopyButton.tsx      # botón de copiar reusable (texto sync o async)
 │   │   ├── HarnessesSection.tsx  # sección estática, gentle-ai enlaza a su repo real
-│   │   ├── LauncherCta.tsx       # enlaza a la última release de armory-launcher-desktop
+│   │   ├── LauncherCta.tsx       # CTA a repo archivado armory-launcher-desktop (pendiente de producto)
 │   │   ├── ComingSoonBadge.tsx
 │   │   └── Footer.tsx
 │   ├── lib/
